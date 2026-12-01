@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="flex justify-between pt-6 px-4 bg-[#1F5531] text-[#EEF0E5] items-center">
+        <p class="text-2xl font-bold ">FloraDesk</p>
+        <nav class="py-4 px-4">
+            <a href="#" class="px-4 text-[20px]">Tableau de bord</a>
+            <a href="#" class="px-4 text-[20px]">Météo</a>
+        </nav>
+        <button class="bg-green-500 rounded p-3 text-white rounded-xl">+ Ajouter une plante</button>
+    </header>
+
+    <main class="bg-[#1F5531]">
+        <section>
+            <div class="grid grid-cols-2 gap-8 px-4 py-7 place-items-center max-sm:grid-cols-1">
+                <div class="grid grid-cols-3 gap-8 pt-6 px-4">
+                    <div class="border rounded-xl pt-2 px-4 bg-white mb-8 p-10">
+                        <p class="text-[#124D1C]">Références</p>
+                        <span class="font-bold text-[34px] lentgh">0</span>
+                    </div>
+
+                    <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                        <p class="text-[#124D1C]">Unités en stock</p>
+                        <span class="font-bold text-[34px]">40</span>
+                        <p class="text-[#124D1C]">quantité globale</p>
+                    </div>
+
+                    <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                        <p class="text-[#124D1C]">Valeur du stock</p>
+                        <span class="font-bold text-[34px] price">0</span>
+                        <p class="text-[#124D1C]">quantité × prix unitaire</p>
+                    </div>
+                </div>
+                <img src="image/Rubber Plant in Green Arch.png" alt="" class="w-96">
+            </div>
+        </section>
+
+        <section class="bg-[#103D28]">
+            <input type="text" id="search">
+            <div id="product" class="grid grid-cols-3 gap-6 p-6">
+                 
+                
+            </div>
+        </section>
+        <!-- <section>
+            <p class="text-2xl pt-6 px-4 font-serif text-[44px] font-bold">Tableau de bord</p>
+
+            <div class="flex justify-between pt-6 px-4">
+                <div class="border rounded pt-2 px-4 bg-white mb-8">
+                    <p class="text-[#124D1C]">Références</p>
+                    <span class="font-bold text-[34px]">6</span>
+                </div>
+
+                <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                    <p class="text-[#124D1C]">Unités en stock</p>
+                    <span class="font-bold text-[34px]">40</span>
+                    <p class="text-[#124D1C]">quantité globale</p>
+                </div>
+
+                <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                    <p class="text-[#124D1C]">Valeur du stock</p>
+                    <span class="font-bold text-[34px]">5 941 DH</span>
+                    <p class="text-[#124D1C]">quantité × prix unitaire</p>
+                </div>
+
+                <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                    <p class="text-[#124D1C]">Météo de la pépinière</p>
+                    <label>
+                        <input type="text" class="border rounded">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div>
+                <p class="text-2xl pt-6 px-4 font-serif text-[44px] font-bold">Inventaire</p>
+                <label for="">Rechercher
+                    <input type="text">
+                </label>
+                <label for="">Catégorie
+                    <input type="text">
+                </label>
+                <label for="">Trier par </label>
+                <input type="text">
+            </div>
+        </section> -->
+    </main>
+    <script src="main.js"></script>
+</body>
+
+</html>
