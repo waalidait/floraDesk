@@ -11,19 +11,75 @@
 </head>
 
 <body>
-    <header class="flex justify-between pt-6 px-4 bg-[#1F5531] text-[#EEF0E5] items-center">
-        <p class="text-2xl font-bold ">FloraDesk</p>
+    <header class="flex justify-between pt-6 px-4 bg-[#1F5531]   items-center">
+        <p class="text-2xl font-bold text-[#EEF0E5]">FloraDesk</p>
         <nav class="py-4 px-4">
-            <a href="#" class="px-4 text-[20px]">Tableau de bord</a>
-            <a href="#" class="px-4 text-[20px]">Météo</a>
+            <a href="#" class="px-4 text-[20px] text-[#EEF0E5]">Tableau de bord</a>
+            <a href="#" class="px-4 text-[20px] text-[#EEF0E5]">Météo</a>
+            <!-- Open the modal using ID.showModal() method -->
         </nav>
-        <button class="bg-green-500 rounded p-3 text-white rounded-xl">+ Ajouter une plante</button>
+
+        <!-- Open the modal using ID.showModal() method -->
+        <button onclick="my_modal_1.showModal()" class="bg-green-500 rounded text-[#EEF0E5] p-3 rounded-xl">+ Ajouter une plante</button>
+        <dialog id="my_modal_1" class="modal">
+            <div class="modal-box">
+                <h3 class="text-lg font-bold">Hello!</h3>
+                <p class="py-4">Press ESC key or click the button below to close</p>
+                <div class="modal-action">
+                    <form method="dialog" class="grid grid-cols-2 gap-4 p-2">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="name">name</label>
+                            <input type="text" id="name" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="category">category</label>
+                            <input type="text" id="category" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="scientificName">scientificName</label>
+                            <input type="text" id="scientificName" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="exposition">exposition</label>
+                            <input type="text" id="exposition" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="watering">watering</label>
+                            <input type="text" id="watering" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="quantity">quantity</label>
+                            <input type="number" id="quantity" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="price">price</label>
+                            <input type="number" id="price" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="exposition">exposition</label>
+                            <input type="text" id="image" class="input input-neutral border border-black w-full">
+                        </div>
+
+                        <button class="btn">Close</button>
+                        <button type="submit">Ajouter</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
     </header>
 
     <main class="bg-[#1F5531]">
         <section>
             <div class="grid grid-cols-2 gap-8 px-4 py-7 place-items-center max-sm:grid-cols-1">
-                <div class="grid grid-cols-3 gap-8 pt-6 px-4">
+                <div class="grid grid-cols-2 gap-8 pt-6 px-4">
                     <div class="border rounded-xl pt-2 px-4 bg-white mb-8 p-10">
                         <p class="text-[#124D1C]">Références</p>
                         <span class="font-bold text-[34px] lentgh">0</span>
@@ -31,10 +87,15 @@
 
                     <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
                         <p class="text-[#124D1C]">Unités en stock</p>
-                        <span class="font-bold text-[34px]">40</span>
+                        <span class="font-bold text-[34px] unite">0</span>
                         <p class="text-[#124D1C]">quantité globale</p>
                     </div>
 
+                    <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
+                        <p class="text-[#124D1C]">Valeur du stock</p>
+                        <span class="font-bold text-[34px] price">0</span>
+                        <p class="text-[#124D1C]">quantité × prix unitaire</p>
+                    </div>
                     <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
                         <p class="text-[#124D1C]">Valeur du stock</p>
                         <span class="font-bold text-[34px] price">0</span>
