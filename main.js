@@ -4,17 +4,15 @@ let divprd = document.querySelector("#product")
 async function getdata() {
     const response = await fetch("./plant.json")
     const data = await response.json()
-    product = data.plants
+
+    let storage = JSON.parse(localStorage.getItem("product"))
+    if(storage && storage.length > 0 ) product = storage
+     else product = data.plants
 
     let reference = document.querySelector(".lentgh")
     reference.innerHTML = product.length
-
-    let price = document.querySelector(".price")
-    let prix = product.reduce((total, element) => {
-        return total + element.price
-    }, 0)
-    price.textContent = prix + " DH"
-    console.log(product)
+ 
+    calculer()
     afficherplant()
 
 }
@@ -25,6 +23,7 @@ function afficherplant() {
     product.forEach((element, index) => {
         let card = document.createElement("div");
 
+        //crea les button de modefier et de suupression
         let btnsupp = document.createElement("button")
 
         btnsupp.textContent = "supprimmer"
@@ -55,11 +54,23 @@ function afficherplant() {
                 Quantiter : ${element.quantity}
             </p>
         `;
+
         card.appendChild(modefier)
         card.appendChild(btnsupp);
         divprd.appendChild(card);
+
+        btnsupp.addEventListener("click",(e)=>{
+            suppremerCart(e.target.dataset.id)
+            afficherplant(product)
+        })
     })
 }
-
+//fun de seppression
+ function suppremerCart(id){
+ let index = product.findIndex(element => element.id == id)
+ product.splice(index,1)
+localStorage.setItem("product",JSON.stringify(product))
+calculer()
+ }
  
 getdata()
