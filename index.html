@@ -16,60 +16,78 @@
         <nav class="py-4 px-4">
             <a href="#" class="px-4 text-[20px] text-[#EEF0E5]">Tableau de bord</a>
             <a href="#" class="px-4 text-[20px] text-[#EEF0E5]">Météo</a>
-            <!-- Open the modal using ID.showModal() method -->
         </nav>
 
         <!-- Open the modal using ID.showModal() method -->
-        <button onclick="my_modal_1.showModal()" class="bg-green-500 rounded text-[#EEF0E5] p-3 rounded-xl">+ Ajouter une plante</button>
+        <button onclick="my_modal_1.showModal()" class="bg-green-500 rounded text-[#EEF0E5] p-3 rounded-xl add">+
+            Ajouter une plante</button>
         <dialog id="my_modal_1" class="modal">
             <div class="modal-box">
                 <h3 class="text-lg font-bold">Hello!</h3>
                 <p class="py-4">Press ESC key or click the button below to close</p>
                 <div class="modal-action">
                     <form method="dialog" class="grid grid-cols-2 gap-4 p-2">
-                        <!-- if there is a button in form, it will close the modal -->
+
                         <div class="flex flex-col gap-1 w-full">
                             <label for="name">name</label>
                             <input type="text" id="name" class="input input-neutral border border-black w-full">
+                            <span id="error-name" class="text-red-500 text-sm"></span>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="category">category</label>
-                            <input type="text" id="category" class="input input-neutral border border-black w-full">
+                            <select type="text" id="category" class="input input-neutral border border-black w-full">
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="scientificName">scientificName</label>
-                            <input type="text" id="scientificName" class="input input-neutral border border-black w-full">
+                            <input type="text" id="scientificName"
+                                class="input input-neutral border border-black w-full">
+                            <span id="error-scientificName" class="text-red-500 text-sm"></span>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="exposition">exposition</label>
-                            <input type="text" id="exposition" class="input input-neutral border border-black w-full">
+                            <select type="text" id="exposition" class="input input-neutral border border-black w-full">
+                                <option value="Plein soleil">Plein soleil</option>
+                                <option value="Mi-ombre">Mi-ombre</option>
+                            </select>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="watering">watering</label>
-                            <input type="text" id="watering" class="input input-neutral border border-black w-full">
+                            <select type="text" id="watering" class="input input-neutral border border-black w-full">
+                                <option value="Fréquent">Fréquent</option>
+                                <option value="Faible">Faible</option>
+                                <option value="Modéré">Modéré</option>
+                            </select>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="quantity">quantity</label>
                             <input type="number" id="quantity" class="input input-neutral border border-black w-full">
+                            <span id="error-quantity" class="text-red-500 text-sm"></span>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
                             <label for="price">price</label>
                             <input type="number" id="price" class="input input-neutral border border-black w-full">
+                            <span id="error-price" class="text-red-500 text-sm"></span>
                         </div>
 
                         <div class="flex flex-col gap-1 w-full">
-                            <label for="exposition">exposition</label>
+                            <label for="exposition">image</label>
                             <input type="text" id="image" class="input input-neutral border border-black w-full">
                         </div>
 
-                        <button class="btn">Close</button>
-                        <button type="submit">Ajouter</button>
+                        <button type="submit" class="btn">Close</button>
+                        <button type="button" class="addprd">Ajouter</button>
                     </form>
                 </div>
             </div>
@@ -77,6 +95,7 @@
     </header>
 
     <main class="bg-[#1F5531]">
+
         <section>
             <div class="grid grid-cols-2 gap-8 px-4 py-7 place-items-center max-sm:grid-cols-1">
                 <div class="grid grid-cols-2 gap-8 pt-6 px-4">
@@ -97,9 +116,8 @@
                         <p class="text-[#124D1C]">quantité × prix unitaire</p>
                     </div>
                     <div class="border rounded-xl pt-2 px-4 bg-white mb-8">
-                        <p class="text-[#124D1C]">Valeur du stock</p>
-                        <span class="font-bold text-[34px] price">0</span>
-                        <p class="text-[#124D1C]">quantité × prix unitaire</p>
+                        <p class="text-[#124D1C]">En stock critique(5<)</p>
+                                <span class="font-bold text-[34px] critique">0</span>
                     </div>
                 </div>
                 <img src="image/Rubber Plant in Green Arch.png" alt="" class="w-96">
@@ -107,12 +125,117 @@
         </section>
 
         <section class="bg-[#103D28]">
-            <input type="text" id="search">
-            <div id="product" class="grid grid-cols-3 gap-6 p-6">
+            <div class="grid grid-cols-3 gap-6 p-6">
+                <div>
+                    <label for="category">category</label>
+                    <select name="" id="category-select" class="input input-neutral border border-black w-full">
+                        <option value="">tous les category</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="f">filtrer</label>
+                    <input type="text" class="input input-neutral border border-black w-full filtr" id="f">
+                </div>
 
+                <div>
+                    <label for="trier">trier</label>
+                    <select name="" id="trier" class="input input-neutral border border-black w-full">
+                        <option value="">Trier</option>
+                        <option value="name">(A to Z)</option>
+                        <option value="-name">(Z to A)</option>
+                        <option value="-price">Price décroissant</option>
+                        <option value="price">Price croissante</option>
+                        <option value="-quantity">Quantity décroissant</option>
+                        <option value="quantity">Quantity croissante</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div id="product" class="grid grid-cols-3 gap-6 p-6">
 
             </div>
         </section>
+        <dialog id="modal_modifier" class="modal">
+            <div class="modal-box">
+
+                <h3 class="text-lg font-bold">Modifier une plante</h3>
+
+                <form method="dialog" class="grid grid-cols-2 gap-4 p-2">
+
+                    <input type="hidden" id="id">
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="name">name</label>
+                        <input type="text" id="editname" class="input input-neutral border border-black w-full"
+                            disabled>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="scientificName">scientificName</label>
+                        <input type="text" id="editscientificName"
+                            class="input input-neutral border border-black w-full" disabled>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="category">category</label>
+                        <select type="text" id="editcategory" class="input input-neutral border border-black w-full">
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="exposition">exposition</label>
+                        <select type="text" id="editexposition" class="input input-neutral border border-black w-full"
+                            disabled>
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="watering">watering</label>
+                        <select type="text" id="editwatering" class="input input-neutral border border-black w-full"
+                            disabled>
+                            <option value="Fréquent">Fréquent</option>
+                            <option value="Faible">Faible</option>
+                            <option value="Modéré">Modéré</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="quantity">quantity</label>
+                        <input type="number" id="editquantity" class="input input-neutral border border-black w-full">
+                        <span id="error-editquantity" class="text-red-500 text-sm"></span>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="price">price</label>
+                        <input type="number" id="editprice" class="input input-neutral border border-black w-full">
+                        <span id="error-editprice" class="text-red-500 text-sm"></span>
+                    </div>
+
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="exposition">image</label>
+                        <input type="text" id="editimage" class="input input-neutral border border-black w-full"
+                            disabled>
+                    </div>
+
+                    <button type="submit">Fermer</button>
+                    <button type="button" class="modefier2">Modifier</button>
+
+                </form>
+            </div>
+        </dialog>
         <!-- <section>
             <p class="text-2xl pt-6 px-4 font-serif text-[44px] font-bold">Tableau de bord</p>
 

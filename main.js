@@ -11,30 +11,32 @@ async function getdata() {
 
     calculer_Total_Prix_de_plant()
     reference_total()
-    afficherplant()
+    afficherplant(product)
     uniter()
+    stockcritique()
+    ajouter()
 }
 
-function afficherplant() {
-    divprd.innerHTML = ""
+function afficherplant(plants) {
+    divprd.textContent = ""
     //Affichage de produit 
-    product.forEach((element, index) => {
+    plants.forEach((element) => {
         let card = document.createElement("div");
 
         //crea les button de modefier et de suupression
         let btnsupp = document.createElement("button")
 
-        btnsupp.textContent = "supprimmer"
+        btnsupp.textContent = "Supprimer"
         btnsupp.classList.add("border", "bg-red-500", "p-2", "rounded-xl", "supprimer")
         btnsupp.setAttribute("data-id", element.id)
 
         let modefier = document.createElement("button")
-        modefier.textContent = "modefier"
+        modefier.textContent = "Modifier"
         modefier.classList.add("border", "bg-blue-500", "p-2", "rounded-xl", "modefier")
         modefier.setAttribute("data-id", element.id)
 
         card.className = "border rounded-xl p-4 bg-white shadow-sm";
- 
+
         card.innerHTML = `
             <img src="${element.image}" 
                  class="w-full h-48 object-cover rounded-lg">
@@ -50,13 +52,16 @@ function afficherplant() {
             <p class="text-gray-600 mt-1">
                 Quantiter : ${element.quantity}
             </p>
-        `; 
-       
+            <p class="text-gray-600 mt-1">
+                cqtegory : ${element.category}
+            </p>
+        `;
 
-  if(element.quantity < 5){
+
+        if (element.quantity < 5) {
             let paragraphe = document.createElement("p")
-            paragraphe.classList.add("bg-red-500","text-white","rounded", "p-2","flex","justify-center","items-center","order-2","m-2")
-            paragraphe.textContent="produi 9reb issali"
+            paragraphe.classList.add("bg-red-500", "text-white", "rounded", "p-2", "flex", "justify-center", "items-center", "order-2", "m-2")
+            paragraphe.textContent = "En stock critique"
             card.prepend(paragraphe)
         }
         card.appendChild(modefier)
@@ -66,6 +71,12 @@ function afficherplant() {
         btnsupp.addEventListener("click", (e) => {
             suppremerCart(e.target.dataset.id)
             afficherplant(product)
+        })
+
+
+        modefier.addEventListener("click", (e) => {
+            console.log(e.target)
+            modefication(e.target.dataset.id)
         })
     })
 }
@@ -80,7 +91,8 @@ function suppremerCart(id) {
     calculer_Total_Prix_de_plant()
     reference_total()
     afficherplant(product)
-     uniter()
+    uniter()
+    stockcritique()
 }
 
 
@@ -100,15 +112,180 @@ function reference_total() {
     reference.innerHTML = product.length
 }
 
-function uniter(){
+function stockcritique() {
+    let stockspan = document.querySelector(".critique")
+    let critique = product.filter(element => element.quantity < 5).length
+
+
+    stockspan.textContent = critique
+}
+
+function uniter() {
     let unite = document.querySelector(".unite")
-    let clacunit = product.reduce((total,element)=>{
-        return total + element.quantity 
-    },0)
+    let clacunit = product.reduce((total, element) => {
+        return Number(total) + Number(element.quantity)
+    }, 0)
     unite.textContent = clacunit
 }
 
-function ajouter(){
-    let
+function ajouter() {
+
+    let btn = document.querySelector(".addprd")
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (!rejex()) {
+            return
+        }
+        let obtcard = {
+            id: Date.now(),
+            name: document.querySelector("#name").value,
+            scientificName: document.querySelector("#scientificName").value,
+            category: document.querySelector("#category").value,
+            exposition: document.querySelector("#exposition").value,
+            watering: document.querySelector("#watering").value,
+            quantity: document.querySelector("#quantity").value,
+            price: document.querySelector("#price").value,
+            image: document.querySelector("#image").value
+        }
+
+        product.push(obtcard);
+        console.log(product)
+        localStorage.setItem("product", JSON.stringify(product))
+        calculer_Total_Prix_de_plant()
+        reference_total()
+        afficherplant(product)
+        uniter()
+        stockcritique()
+
+        document.querySelector("#my_modal_1").close();
+    })
 }
+
+function modefication(id) {
+    document.querySelector("#modal_modifier").showModal()
+    let plant = product.find(element => element.id == id)
+
+    document.querySelector("#editname").value = plant.name
+    document.querySelector("#editcategory").value = plant.category
+    document.querySelector("#editscientificName").value = plant.scientificName
+    document.querySelector("#editexposition").value = plant.exposition
+    document.querySelector("#editwatering").value = plant.watering
+    document.querySelector("#editquantity").value = plant.quantity
+    document.querySelector("#editprice").value = plant.price
+    document.querySelector("#editimage").value = plant.image
+
+    let clickmodefier = document.querySelector(".modefier2")
+    clickmodefier.addEventListener("click", (e) => {
+
+
+        if (!rejexModifier()) {
+            return;
+        }
+        let index = product.findIndex(element => element.id == id)
+        console.log(index)
+        product[index].name = document.querySelector("#editname").value
+        product[index].category = document.querySelector("#editcategory").value
+        product[index].scientificName = document.querySelector("#editscientificName").value
+        product[index].exposition = document.querySelector("#editexposition").value
+        product[index].watering = document.querySelector("#editwatering").value
+        product[index].quantity = document.querySelector("#editquantity").value
+        product[index].price = document.querySelector("#editprice").value
+        product[index].image = document.querySelector("#editimage").value
+
+
+        localStorage.setItem("product", JSON.stringify(product))
+        afficherplant(product)
+        calculer_Total_Prix_de_plant()
+        reference_total()
+        uniter()
+        stockcritique()
+
+        document.querySelector("#modal_modifier").close()
+    })
+}
+
+function rejex() {
+    //partie de rejex
+    let valide = true
+
+    let name = document.querySelector("#name")
+    let price = document.querySelector("#price").value
+    let quantity = document.querySelector("#quantity").value
+    let scientificName = document.querySelector("#scientificName").value
+    let regex = /^[a-zA-ZÀ-ÿ\s]+$/
+
+    if (!name.value.trim()) {
+        document.querySelector("#error-name").textContent = "Nom obligatoire"
+        valide = false
+    }
+
+    if (!price.trim()) {
+        document.querySelector("#error-price").textContent = "Prix obligatoire"
+        valide = false
+    }
+
+    if (!quantity.trim()) {
+        document.querySelector("#error-quantity").textContent = "Quantité obligatoire"
+        valide = false
+    }
+
+    if (!scientificName.trim()) {
+        document.querySelector("#error-scientificName").textContent = "Nom scientifique obligatoire"
+        valide = false
+    }
+    if (!regex.test(name.value)) {
+        document.querySelector("#error-name").textContent = "Nom obligatoire"
+        valide = false
+    }
+    if (Number(price) < 0) {
+        document.querySelector("#error-price").textContent = "Le prix doit être positif"
+        valide = false
+    }
+
+    if (Number(quantity) < 0) {
+        document.querySelector("#error-quantity").textContent = "La quantité doit être positive"
+        valide = false
+    }
+    if (!regex.test(scientificName)) {
+        document.querySelector("#error-scientificName").textContent = " scientificName obligatoire"
+        valide = false
+    }
+
+    return valide
+}
+
+function rejexModifier() {
+
+    let valide = true;
+
+    let errorPrice = document.querySelector("#error-editprice");
+    let errorQuantity = document.querySelector("#error-editquantity");
+
+    let price = document.querySelector("#editprice").value;
+    let quantity = document.querySelector("#editquantity").value;
+
+    if (!price.trim()) {
+        errorPrice.textContent = "Prix obligatoire";
+        valide = false;
+    }
+
+    if (!quantity.trim()) {
+        errorQuantity.textContent = "Quantité obligatoire";
+        valide = false;
+    }
+
+    if (Number(price) < 0) {
+        errorPrice.textContent = "Le prix doit être positif";
+        valide = false;
+    }
+
+    if (Number(quantity) < 0) {
+        errorQuantity.textContent = "La quantité doit être positive";
+        valide = false;
+    }
+    return valide;
+}
+ 
+
 getdata()
