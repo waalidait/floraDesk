@@ -286,6 +286,67 @@ function rejexModifier() {
     }
     return valide;
 }
- 
 
+
+let filter_1 = document.querySelector("#f")
+let filtrprd
+
+function filter() {
+    filtrprd = product.filter(element =>
+        element.name.toLowerCase().includes(filter_1.value.toLowerCase())
+    )
+    console.log(filtrprd)
+    console.log(filter.value)
+    afficherplant(filtrprd)
+}
+filter_1.addEventListener("input", filter)
+
+let select = document.querySelector("#category-select")
+
+function selct() {
+    if (select.value == "") {
+        afficherplant(product)
+    } else {
+        filtrprd = product.filter(element => element.category == select.value)
+        afficherplant(filtrprd)
+    }
+
+}
+select.addEventListener("change", selct)
+
+function trierProduit() {
+
+    if (trier.value == "name") {
+        filtrprd = product.sort((a, b) => a.name.localeCompare(b.name))
+    }
+
+    else if (trier.value == "-name") {
+        filtrprd = product.sort((a, b) => b.name.localeCompare(a.name))
+    }
+
+    else if (trier.value == "price") {
+        filtrprd = product.sort((a, b) => a.price - b.price)
+    }
+
+    else if (trier.value == "-price") {
+        filtrprd = product.sort((a, b) => b.price - a.price)
+    }
+
+    else if (trier.value == "quantity") {
+        filtrprd = product.sort((a, b) => a.quantity - b.quantity)
+    }
+
+    else if (trier.value == "-quantity") {
+        filtrprd = product.sort((a, b) => b.quantity - a.quantity)
+    }
+
+    else {
+        filtrprd = product
+    }
+
+    afficherplant(filtrprd)
+}
+
+trier.addEventListener("change", trierProduit)
 getdata()
+
