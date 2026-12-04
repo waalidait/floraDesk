@@ -7,6 +7,8 @@
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="./weather.js"></script>
     <title>Document</title>
 </head>
 
@@ -123,6 +125,9 @@
                 <img src="image/Rubber Plant in Green Arch.png" alt="" class="w-96">
             </div>
         </section>
+ 
+        
+       </section>
 
         <section class="bg-[#103D28]">
             <div class="grid grid-cols-3 gap-6 p-6">
@@ -164,7 +169,7 @@
         <dialog id="modal_modifier" class="modal">
             <div class="modal-box">
 
-                <h3 class="text-lg font-bold">Modifier une plante</h3>
+                <h3 class="text-lg font-bold font-bold text-[34px]">Modifier une plante</h3>
 
                 <form method="dialog" class="grid grid-cols-2 gap-4 p-2">
 
@@ -281,6 +286,7 @@
         </section> -->
     </main>
     <script src="main.js"></script>
+    <script type="module" src="weather.js"></script>
 </body>
 
 </html>
