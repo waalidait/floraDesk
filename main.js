@@ -1,7 +1,8 @@
-let product = []
+let product = [] //tableau vide
 let divprd = document.querySelector("#product")
 
 async function getdata() {
+
     const response = await fetch("./plant.json")
     const data = await response.json()
 
@@ -35,7 +36,7 @@ function afficherplant(plants) {
         modefier.classList.add("border", "bg-blue-500", "p-2", "rounded-xl", "modefier")
         modefier.setAttribute("data-id", element.id)
 
-        card.className = "border rounded-xl p-4 bg-white shadow-sm";
+        card.className = "border rounded-xl p-4 shadow-sm bg-[#E5F9BD]";
 
         card.innerHTML = `
             <img src="${element.image}" 
@@ -52,8 +53,8 @@ function afficherplant(plants) {
             <p class="text-gray-600 mt-1">
                 Quantiter : ${element.quantity}
             </p>
-            <p class="text-gray-600 mt-1">
-                cqtegory : ${element.category}
+            <p class="mt-1 pb-4 text-[#125C13] font-bold">
+                category : ${element.category}
             </p>
         `;
 
@@ -64,6 +65,7 @@ function afficherplant(plants) {
             paragraphe.textContent = "En stock critique"
             card.prepend(paragraphe)
         }
+
         card.appendChild(modefier)
         card.appendChild(btnsupp);
         divprd.appendChild(card);
@@ -78,14 +80,21 @@ function afficherplant(plants) {
             console.log(e.target)
             modefication(e.target.dataset.id)
         })
+
+         
+    
     })
+ 
 }
 
 
 //fun de seppression
 function suppremerCart(id) {
+
     let index = product.findIndex(element => element.id == id)
+
     product.splice(index, 1)
+
     localStorage.setItem("product", JSON.stringify(product))
 
     calculer_Total_Prix_de_plant()
@@ -163,7 +172,9 @@ function ajouter() {
 }
 
 function modefication(id) {
+
     document.querySelector("#modal_modifier").showModal()
+
     let plant = product.find(element => element.id == id)
 
     document.querySelector("#editname").value = plant.name
@@ -182,8 +193,9 @@ function modefication(id) {
         if (!rejexModifier()) {
             return;
         }
+
         let index = product.findIndex(element => element.id == id)
-        console.log(index)
+
         product[index].name = document.querySelector("#editname").value
         product[index].category = document.querySelector("#editcategory").value
         product[index].scientificName = document.querySelector("#editscientificName").value
@@ -289,64 +301,55 @@ function rejexModifier() {
 
 
 let filter_1 = document.querySelector("#f")
-let filtrprd
 
 function filter() {
-    filtrprd = product.filter(element =>
-        element.name.toLowerCase().includes(filter_1.value.toLowerCase())
-    )
-    console.log(filtrprd)
-    console.log(filter.value)
+
+    let filtrprd = product.filter(element => {
+
+    let nameOk = element.name.toLowerCase().includes(filter_1.value.toLowerCase())
+
+        let categoryOk = element.category.toLowerCase().includes(select.value.toLowerCase())
+        console.log(categoryOk && nameOk);
+        
+        return categoryOk && nameOk
+    })
+     if (trier.value == "name") {
+        filtrprd.sort((a, b) => a.name.localeCompare(b.name))
+    }
+
+    else if (trier.value == "-name") {
+        filtrprd.sort((a, b) => b.name.localeCompare(a.name))
+    }
+
+    else if (trier.value == "price") {
+        filtrprd.sort((a, b) => a.price - b.price)
+    }
+
+    else if (trier.value == "-price") {
+        filtrprd.sort((a, b) => b.price - a.price)
+    }
+
+    else if (trier.value == "quantity") {
+        filtrprd.sort((a, b) => a.quantity - b.quantity)
+    }
+
+    else if (trier.value == "-quantity") {
+        filtrprd.sort((a, b) => b.quantity - a.quantity)
+    }
+
+     
     afficherplant(filtrprd)
 }
+
 filter_1.addEventListener("input", filter)
 
 let select = document.querySelector("#category-select")
 
-function selct() {
-    if (select.value == "") {
-        afficherplant(product)
-    } else {
-        filtrprd = product.filter(element => element.category == select.value)
-        afficherplant(filtrprd)
-    }
+ 
+select.addEventListener("change", filter)
+ 
+let trier = document.querySelector("#trier")
+ trier.addEventListener("change",filter)
 
-}
-select.addEventListener("change", selct)
-
-function trierProduit() {
-
-    if (trier.value == "name") {
-        filtrprd = product.sort((a, b) => a.name.localeCompare(b.name))
-    }
-
-    else if (trier.value == "-name") {
-        filtrprd = product.sort((a, b) => b.name.localeCompare(a.name))
-    }
-
-    else if (trier.value == "price") {
-        filtrprd = product.sort((a, b) => a.price - b.price)
-    }
-
-    else if (trier.value == "-price") {
-        filtrprd = product.sort((a, b) => b.price - a.price)
-    }
-
-    else if (trier.value == "quantity") {
-        filtrprd = product.sort((a, b) => a.quantity - b.quantity)
-    }
-
-    else if (trier.value == "-quantity") {
-        filtrprd = product.sort((a, b) => b.quantity - a.quantity)
-    }
-
-    else {
-        filtrprd = product
-    }
-
-    afficherplant(filtrprd)
-}
-
-trier.addEventListener("change", trierProduit)
 getdata()
 
