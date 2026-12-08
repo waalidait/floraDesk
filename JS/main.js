@@ -2,20 +2,28 @@ let product = [] //tableau vide
 let divprd = document.querySelector("#product")
 
 async function getdata() {
+    try {
+        const response = await fetch("./DATA/plant.json")
+        const data = await response.json()
 
-    const response = await fetch("./plant.json")
-    const data = await response.json()
+        let storage = JSON.parse(localStorage.getItem("product"))
+        if (storage && storage.length > 0) product = storage
+        else product = data.plants
 
-    let storage = JSON.parse(localStorage.getItem("product"))
-    if (storage && storage.length > 0) product = storage
-    else product = data.plants
+        calculer_Total_Prix_de_plant()
+        reference_total()
+        afficherplant(product)
+        uniter()
+        stockcritique()
+        ajouter()
+    } catch (error) {
 
-    calculer_Total_Prix_de_plant()
-    reference_total()
-    afficherplant(product)
-    uniter()
-    stockcritique()
-    ajouter()
+        let erreur = document.createElement("p")
+        erreur.textContent = "Une erreur est survenue : " + error.message
+        erreur.classList.add("col-span-full", "w-full", "min-h-[250px]", "flex", "items-center", "justify-center", "text-center", "text-3xl", "font-bold", "text-red-400", "bg-red-900", "rounded-xl", "p-8")
+
+        divprd.appendChild(erreur)
+    }
 }
 
 function afficherplant(plants) {
@@ -71,8 +79,23 @@ function afficherplant(plants) {
         divprd.appendChild(card);
 
         btnsupp.addEventListener("click", (e) => {
-            suppremerCart(e.target.dataset.id)
-            afficherplant(product)
+            Swal.fire({
+                title: "Êtes-vous sûr ?",
+                text: "Vous ne pourrez pas récupérer cette plante !",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Oui, supprimer",
+                cancelButtonText: "Annuler",
+                confirmButtonColor: "#d33"
+            }).then((result)=>{
+                console.log(result);
+                
+                if(result.isConfirmed){
+                    suppremerCart(e.target.dataset.id)
+                    afficherplant(product)
+                }
+            })
+             
         })
 
 
@@ -81,10 +104,10 @@ function afficherplant(plants) {
             modefication(e.target.dataset.id)
         })
 
-         
-    
+
+
     })
- 
+
 }
 
 
@@ -306,14 +329,14 @@ function filter() {
 
     let filtrprd = product.filter(element => {
 
-    let nameOk = element.name.toLowerCase().includes(filter_1.value.toLowerCase())
+        let nameOk = element.name.toLowerCase().includes(filter_1.value.toLowerCase())
 
         let categoryOk = element.category.toLowerCase().includes(select.value.toLowerCase())
         console.log(categoryOk && nameOk);
-        
+
         return categoryOk && nameOk
     })
-     if (trier.value == "name") {
+    if (trier.value == "name") {
         filtrprd.sort((a, b) => a.name.localeCompare(b.name))
     }
 
@@ -337,7 +360,7 @@ function filter() {
         filtrprd.sort((a, b) => b.quantity - a.quantity)
     }
 
-     
+
     afficherplant(filtrprd)
 }
 
@@ -345,11 +368,11 @@ filter_1.addEventListener("input", filter)
 
 let select = document.querySelector("#category-select")
 
- 
+
 select.addEventListener("change", filter)
- 
+
 let trier = document.querySelector("#trier")
- trier.addEventListener("change",filter)
+trier.addEventListener("change", filter)
 
 getdata()
 
