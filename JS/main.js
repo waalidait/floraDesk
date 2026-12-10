@@ -34,7 +34,7 @@ function afficherplant(plants) {
 
         //crea les button de modefier et de suupression
         let btnsupp = document.createElement("button")
-
+        
         btnsupp.textContent = "Supprimer"
         btnsupp.classList.add("border", "bg-red-500", "p-2", "rounded-xl", "supprimer")
         btnsupp.setAttribute("data-id", element.id)
@@ -87,30 +87,24 @@ function afficherplant(plants) {
                 confirmButtonText: "Oui, supprimer",
                 cancelButtonText: "Annuler",
                 confirmButtonColor: "#d33"
-            }).then((result)=>{
+            }).then((result) => {
                 console.log(result);
-                
-                if(result.isConfirmed){
+
+                if (result.isConfirmed) {
                     suppremerCart(e.target.dataset.id)
                     afficherplant(product)
                 }
             })
-             
+
         })
-
-
+ 
         modefier.addEventListener("click", (e) => {
             console.log(e.target)
             modefication(e.target.dataset.id)
         })
-
-
-
     })
 
-}
-
-
+} 
 //fun de seppression
 function suppremerCart(id) {
 
@@ -241,7 +235,7 @@ function modefication(id) {
 }
 
 function rejex() {
-    //partie de rejex
+    
     let valide = true
 
     let name = document.querySelector("#name")
@@ -375,4 +369,3 @@ let trier = document.querySelector("#trier")
 trier.addEventListener("change", filter)
 
 getdata()
-

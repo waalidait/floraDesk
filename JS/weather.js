@@ -48,6 +48,11 @@ async function getweather(latitude, longitude) {
         const response = await axios.get("https://api.open-meteo.com/v1/forecast", params)
 
         let data = response.data.current
+        messagemeteo(
+            data.wind_speed_10m,
+            data.precipitation,
+            data.temperature_2m
+        )
         console.log(data);
         document.querySelector("#temperature").textContent = data.temperature_2m
         document.querySelector("#humidity").textContent = data.relative_humidity_2m
@@ -56,7 +61,25 @@ async function getweather(latitude, longitude) {
     } catch (error) {
         console.log(error)
 
-        document.querySelector("#meteo").textContent =  error.message
+        document.querySelector("#meteo").textContent = error.message
     }
 
+}
+
+function messagemeteo(wind, precipitation, temperature) {
+    let message = ""
+
+    if (precipitation >= 10) {
+        message = " Attention, fortes pluies aujourd'hui !"
+    }
+    else if (wind >= 40) {
+        message = "Attention, vents forts aujourd'hui !"
+    }
+    else if (temperature >= 35) {
+        message = "Attention,forte chaleur aujourd'hui"
+    }
+    else {
+        message = " Le temps est calme aujourd'hui."
+    }
+    document.querySelector("#weather-message").textContent = message
 }
